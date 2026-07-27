@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UChicago Medicine — M&amp;A Strategy Console</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f2044'/%3E%3Ctext x='50' y='64' font-size='42' font-family='system-ui,sans-serif' font-weight='700' fill='%233987e5' text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ======================= HEADER / TAB NAVIGATION ======================= -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark">UCM</div>
+      <div class="brand-text">
+        <h1>M&amp;A Strategy Console</h1>
+        <p>UChicago Medicine &middot; Corporate Development</p>
+      </div>
+    </div>
+
+    <nav class="tab-nav" id="tabNav" aria-label="Dashboard sections">
+      <button class="tab-btn active" data-target="view-map">Strategic Map</button>
+      <button class="tab-btn" data-target="view-eval">Evaluation Engine</button>
+      <button class="tab-btn" data-target="view-premortem">Pre-Mortem Simulator</button>
+      <button class="tab-btn" data-target="view-report">Executive Synthesis</button>
+    </nav>
+  </header>
+
+  <!-- ======================= 1. STRATEGIC MAP (HOME) ======================= -->
+  <section id="view-map" class="view active">
+
+    <div class="panel hero">
+      <h1>Evaluate acquisitions against <span class="hero-accent">clinical advantage</span>, not just financial multiples.</h1>
+      <p>
+        This console runs the full deal-evaluation discipline for UChicago Medicine's Corporate
+        Development team: score strategic fit, stress-test macro friction, force a pre-mortem, and
+        generate a board-ready viability verdict — entirely client-side, with no data leaving this browser.
+      </p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">Strategic Context</span>
+          <h2>Our Core Advantage &amp; Competitive Set</h2>
+        </div>
+      </div>
+      <p class="panel-subtext">
+        These values are woven into the Evaluation Engine's questions below and are saved locally in this browser.
+      </p>
+      <div class="context-grid">
+        <div class="field">
+          <label for="ctxAdvantage">Our core strategic advantage</label>
+          <input type="text" id="ctxAdvantage" placeholder="e.g. cutting-edge, subspecialized patient care" />
+        </div>
+        <div class="field">
+          <label for="ctxCompetitors">Primary competitors (comma-separated)</label>
+          <input type="text" id="ctxCompetitors" placeholder="e.g. Northwestern Medicine, Rush, Advocate Health" />
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">Diligence Framework</span>
+          <h2>The 8 M&amp;A Failure Archetypes</h2>
+        </div>
+      </div>
+      <p class="panel-subtext">
+        Every evaluated target is stress-tested against these historically recurring failure modes before a deal
+        reaches the board.
+      </p>
+      <div class="archetype-grid" id="archetypeGrid"><!-- populated by main.js --></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">Portfolio</span>
+          <h2>Deals Evaluated</h2>
+        </div>
+        <button class="btn btn-secondary" id="clearPortfolioBtn">Clear Portfolio</button>
+      </div>
+      <p class="panel-subtext">
+        Every target scored through the Executive Synthesis screen is saved here for side-by-side comparison.
+      </p>
+      <div class="portfolio-grid" id="portfolioGrid"><!-- populated by main.js --></div>
+    </div>
+
+  </section>
+
+  <!-- ======================= 2. EVALUATION ENGINE ======================= -->
+  <section id="view-eval" class="view">
+
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">Target Profile</span>
+          <h2>Deal Identification</h2>
+        </div>
+      </div>
+      <div class="context-grid">
+        <div class="field">
+          <label for="targetName">Target company name</label>
+          <input type="text" id="targetName" placeholder="e.g. Lakeshore Regional Health" />
+        </div>
+        <div class="field">
+          <label for="targetPrice">Estimated purchase price ($M)</label>
+          <input type="number" id="targetPrice" min="0" step="1" placeholder="e.g. 450" />
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">Step 1 of 2</span>
+          <h2>The 4 Basic Questions</h2>
+        </div>
+      </div>
+      <p class="panel-subtext">Rate each 0 (does not apply) to 10 (strongly applies).</p>
+      <div id="basicQuestions"><!-- sliders populated by main.js --></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">Step 2 of 2</span>
+          <h2>PESTLE &amp; VUCA Macro Friction</h2>
+        </div>
+      </div>
+      <p class="panel-subtext">
+        Rate the degree of Volatile, Uncertain, Complex, and Ambiguous friction each dimension poses to this deal
+        specifically — in our sector. 0 = negligible friction, 10 = severe friction.
+      </p>
+      <div id="pestleSliders"><!-- sliders populated by main.js --></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" id="toPremortemBtn">Continue to Pre-Mortem Simulator &rarr;</button>
+    </div>
+
+  </section>
+
+  <!-- ======================= 3. PRE-MORTEM SIMULATOR ======================= -->
+  <section id="view-premortem" class="view">
+
+    <div class="panel premortem-banner">
+      <span class="eyebrow">Forced Friction Exercise</span>
+      <h2>It is three years from today. This acquisition has been an unmitigated disaster, destroying massive shareholder value.</h2>
+      <p>
+        List at least three specific reasons this deal failed &mdash; one per line. Push past generic answers
+        ("integration was hard") and look specifically for the failure modes below.
+      </p>
+      <div class="archetype-hint-row">
+        <span class="archetype-chip">Capability Illusion</span>
+        <span class="archetype-chip">Substitution Blindness</span>
+        <span class="archetype-chip">Closing Risk</span>
+        <span class="archetype-chip">Policy Bet</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">Failure Narrative</span>
+          <h2>Why did this deal fail?</h2>
+        </div>
+      </div>
+      <div class="field">
+        <label for="premortemReasons">One reason per line (minimum 3)</label>
+        <textarea id="premortemReasons" placeholder="1. The target's top three transplant surgeons left within 18 months — their expertise was never institutionalized (Capability Illusion).&#10;2. Telehealth and retail urgent-care substitution eroded the target's outpatient volume faster than modeled (Substitution Blindness).&#10;3. EHR conversion took twice as long as planned, alienating referring physicians during the transition (Closing Risk)."></textarea>
+      </div>
+      <div class="reason-counter">
+        <span id="reasonCounterText">0 of 3 reasons entered</span>
+        <span id="archetypeMatchText"></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">Risk Confidence</span>
+          <h2>Current Confidence in Mitigating These Risks</h2>
+        </div>
+      </div>
+      <p class="panel-subtext">
+        Given what you just wrote, how confident are you &mdash; today &mdash; that our organization can actually
+        mitigate these specific risks? 0 = no confidence, 10 = fully confident.
+      </p>
+      <div id="confidenceSlider"><!-- slider populated by main.js --></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="backToEvalBtn">&larr; Back to Evaluation Engine</button>
+      <button class="btn btn-primary" id="toReportBtn" disabled>Generate Executive Synthesis &rarr;</button>
+    </div>
+
+  </section>
+
+  <!-- ======================= 4. EXECUTIVE SYNTHESIS REPORT ======================= -->
+  <section id="view-report" class="view">
+
+    <div class="panel" id="reportPanel">
+      <div id="validationBanner"></div>
+
+      <div class="report-head">
+        <div class="report-title">
+          <span class="eyebrow">Executive Synthesis Report</span>
+          <h2 id="reportTargetName">&mdash;</h2>
+          <p id="reportGeneratedDate">&mdash;</p>
+        </div>
+        <div class="score-dial">
+          <div class="score-number" id="reportScore">&mdash;<span>/100</span></div>
+          <div class="verdict-badge" id="reportVerdict">&mdash;</div>
+        </div>
+      </div>
+
+      <div class="report-meta-grid">
+        <div class="meta-tile">
+          <div class="label">Target</div>
+          <div class="value" id="metaTarget">&mdash;</div>
+        </div>
+        <div class="meta-tile">
+          <div class="label">Estimated Price</div>
+          <div class="value" id="metaPrice">&mdash;</div>
+        </div>
+        <div class="meta-tile">
+          <div class="label">Deal Viability Score</div>
+          <div class="value" id="metaScore">&mdash;</div>
+        </div>
+      </div>
+
+      <div class="panel-header" style="margin-top: 8px;">
+        <h2 style="font-size:15px;">Strategic Fit &mdash; The 4 Basic Questions</h2>
+      </div>
+      <div class="bar-chart" id="chartBasic"><!-- populated by main.js --></div>
+
+      <div class="panel-header" style="margin-top: 26px;">
+        <h2 style="font-size:15px;">PESTLE &amp; VUCA Macro Friction</h2>
+      </div>
+      <div class="bar-chart" id="chartPestle"><!-- populated by main.js --></div>
+      <div class="legend-row">
+        <span><span class="dot" style="background:var(--status-good)"></span>Low friction</span>
+        <span><span class="dot" style="background:var(--status-warning)"></span>Moderate</span>
+        <span><span class="dot" style="background:var(--status-serious)"></span>Elevated</span>
+        <span><span class="dot" style="background:var(--status-critical)"></span>Severe</span>
+      </div>
+
+      <div class="panel-header" style="margin-top: 26px;">
+        <h2 style="font-size:15px;">Pre-Mortem Risk Confidence</h2>
+      </div>
+      <div class="bar-chart" id="chartConfidence"><!-- populated by main.js --></div>
+
+      <div class="panel-header" style="margin-top: 26px;">
+        <h2 style="font-size:15px;">Failure Reasons Identified in Pre-Mortem</h2>
+      </div>
+      <ol class="reason-list" id="reportReasonList"></ol>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="saveToPortfolioBtn">Save to Portfolio</button>
+        <button class="btn btn-secondary" id="printReportBtn">Print / Export Report</button>
+        <button class="btn btn-secondary" id="newEvaluationBtn">Start New Evaluation</button>
+      </div>
+    </div>
+
+    <p class="footer-note">UChicago Medicine &middot; Corporate Development &middot; Internal Use Only &middot; Generated client-side</p>
+
+  </section>
+
+</div>
+
+<script src="main.js" defer></script>
+</body>
+</html>
